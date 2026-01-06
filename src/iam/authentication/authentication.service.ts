@@ -11,7 +11,7 @@ import { HashingService } from '../hashing/hashing.service';
 import { SignUpDto } from './dto/sign-up.dto/sign-up.dto';
 import { SignInDto } from './dto/sign-in.dto/sign-in.dto';
 import { JwtService } from '@nestjs/jwt';
-import jwtConfig from './config/jwt.config';
+import jwtConfig from '../config/jwt.config';
 import type { ConfigType } from '@nestjs/config';
 
 @Injectable()
