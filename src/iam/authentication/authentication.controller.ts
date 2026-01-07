@@ -7,11 +7,12 @@ import {
   Res,
 } from '@nestjs/common';
 import { AuthenticationService } from './authentication.service';
-import { SignUpDto } from './dto/sign-up.dto/sign-up.dto';
-import { SignInDto } from './dto/sign-in.dto/sign-in.dto';
+import { SignUpDto } from './dto/sign-up.dto';
+import { SignInDto } from './dto/sign-in.dto';
 import type { Response } from 'express';
 import { Auth } from './decorators/auth.decorator';
 import { AuthType } from './enums/auth--type.enum';
+import { RefreshTokenDto } from './dto/refresh-token.dto';
 
 @Auth(AuthType.None)
 @Controller('authentication')
@@ -26,7 +27,7 @@ export class AuthenticationController {
   @HttpCode(HttpStatus.OK)
   @Post('sign-in')
   async signIn(
-    @Res({ passthrough: true }) response: Response,
+    // @Res({ passthrough: true }) response: Response,
     @Body() signInDto: SignInDto,
   ) {
     // const accessToken = await this.authService.signIn(signInDto);
@@ -36,5 +37,12 @@ export class AuthenticationController {
     //   sameSite: true,
     // });
     return this.authService.signIn(signInDto);
+  }
+
+  @HttpCode(HttpStatus.OK)
+  @Post('refresh-tokens')
+  async refreshTokens(@Body() refreshTokenDto: RefreshTokenDto) {
+    console.log(refreshTokenDto);
+    return this.authService.refreshTokens(refreshTokenDto);
   }
 }
