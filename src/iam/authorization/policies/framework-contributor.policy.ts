@@ -18,7 +18,7 @@ export class FrameworkContributorPolicyHandler implements PolicyHandler<Framewor
     policy: FrameworkContributorPolicy,
     user: ActiveUserData,
   ): Promise<void> {
-    const isConributor = user.email.endsWith('@nestjs.com');
+    const isConributor = user.email.endsWith('@test.com');
     if (!isConributor) {
       throw new Error('User is not contributor');
     }

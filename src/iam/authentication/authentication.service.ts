@@ -17,6 +17,7 @@ import { ActiveUserData } from '../interfaces/active-user-data.interface';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { InvalidatedRefreshTokenError, RefreshTokenIdsStorage } from './refresh-token-ids.storage/refresh-token-ids.storage';
 import { randomUUID } from 'crypto';
+import type { Response } from 'express';
 
 @Injectable()
 export class AuthenticationService {
@@ -110,6 +111,11 @@ export class AuthenticationService {
       }
       throw new UnauthorizedException();
     }
+  }
+
+  logout(response: Response) {
+    response.clearCookie('refreshToken');
+    response.clearCookie('accessToken');
   }
 
   private async signInToken<T>(userId: number, expiresIn: number, payload?: T) {

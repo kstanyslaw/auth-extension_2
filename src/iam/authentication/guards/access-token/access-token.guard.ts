@@ -22,7 +22,8 @@ export class AccessTokenGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<Request>();
-    const token = this.extractTokenFromHeader(request);
+    // const token = this.extractTokenFromHeader(request);
+    const token = this.extractTokenFromCookies(request);
     if (!token) {
       throw new UnauthorizedException();
     }
@@ -38,6 +39,12 @@ export class AccessTokenGuard implements CanActivate {
     return true;
   }
 
+  private extractTokenFromCookies(request: Request): string | null {
+    const cookies = request.cookies;
+    return (cookies?.accessToken as string | undefined) || null;
+  }
+
+  // fallback to use header
   private extractTokenFromHeader(request: Request): string {
     const [_, token] = request.headers.authorization?.split(' ') ?? [];
     return token;
