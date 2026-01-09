@@ -1,4 +1,11 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinTable,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { ApiKey } from '../api-keys/entities/api-key.entity/api-key.entity';
 
 @Entity()
 export class User {
@@ -10,4 +17,8 @@ export class User {
 
   @Column()
   password: string;
+
+  @JoinTable()
+  @OneToMany((type) => ApiKey, (apiKey) => apiKey.user)
+  apiKeys: ApiKey[];
 }

@@ -45,8 +45,8 @@ export class AccessTokenGuard implements CanActivate {
   }
 
   // fallback to use header
-  private extractTokenFromHeader(request: Request): string {
-    const [_, token] = request.headers.authorization?.split(' ') ?? [];
-    return token;
+  private extractTokenFromHeader(request: Request): string | undefined {
+    const [type, token] = request.headers.authorization?.split(' ') ?? [];
+    return type === 'Bearer' ? token : undefined;
   }
 }
