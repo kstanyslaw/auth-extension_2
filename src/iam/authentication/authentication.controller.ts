@@ -14,12 +14,19 @@ import { SignInDto } from './dto/sign-in.dto';
 import type { Request, Response } from 'express';
 import { Auth } from './decorators/auth.decorator';
 import { AuthType } from './enums/auth--type.enum';
+import { ActiveUser } from '../decorators/active-user.decorator';
+import type { ActiveUserData } from '../interfaces/active-user-data.interface';
+import { OtpAuthenticationService } from './otp-authentication.service';
+import { toFileStream } from 'qrcode';
 // import { RefreshTokenDto } from './dto/refresh-token.dto';
 
 @Auth(AuthType.None)
 @Controller('authentication')
 export class AuthenticationController {
-  constructor(private readonly authService: AuthenticationService) {}
+  constructor(
+    private readonly authService: AuthenticationService,
+    private readonly otpAuthService: OtpAuthenticationService,
+  ) {}
 
   @Post('sign-up')
   signUp(@Body() signUpDto: SignUpDto) {
@@ -89,5 +96,20 @@ export class AuthenticationController {
   logout(@Res({ passthrough: true }) response: Response) {
     this.authService.logout(response);
     return { message: 'Logged out successfully' };
+  }
+
+  @Auth(AuthType.Bearer)
+  @HttpCode(HttpStatus.OK)
+  @Post('2fa/generate')
+  async generateArCode(
+    @ActiveUser() activeUser: ActiveUserData,
+    @Res() response: Response,
+  ) {
+    const { secret, uri } = await this.otpAuthService.generateSecret(
+      activeUser.email,
+    );
+    await this.otpAuthService.enableTfaForUser(activeUser.email, secret);
+    response.type('png');
+    return toFileStream(response, uri);
   }
 }

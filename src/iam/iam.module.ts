@@ -18,6 +18,7 @@ import { PoliciesGuard } from './authorization/guards/policies.guard';
 import { ApiKeysService } from './authentication/api_keys.service';
 import { ApiKey } from 'src/users/api-keys/entities/api-key.entity/api-key.entity';
 import { ApiKeyGuard } from './authentication/guards/api-key/api-key.guard';
+import { OtpAuthenticationService } from './authentication/otp-authentication.service';
 
 @Module({
   imports: [
@@ -45,6 +46,7 @@ import { ApiKeyGuard } from './authentication/guards/api-key/api-key.guard';
     FrameworkContributorPolicyHandler,
     ApiKeysService,
     ApiKeyGuard,
+    OtpAuthenticationService,
   ],
   controllers: [AuthenticationController],
 })
